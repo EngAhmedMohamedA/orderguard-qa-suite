@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<h1>{{shopTitle}}</h1>
+<p class="muted">Practice shop for testing. Prices are in the shop currency and no real orders are delivered.</p>
+<h2 id="products-heading">Products</h2>
+<div id="status" hidden></div>
+<p id="loading" role="status">Loading products…</p>
+<ul class="product-list" id="product-list" aria-labelledby="products-heading"></ul>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<h1>Log in</h1>
+<form class="form" id="login-form" method="post" action="/login" novalidate>
+  <div id="login-error" class="alert" role="alert" {{var:errorHidden}}>{{var:loginError}}</div>
+  <input type="hidden" name="next" value="{{var:next}}">
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="username" value="{{var:email}}" required>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <button type="submit">Log in</button>
+  <p class="muted" id="register-hint" {{var:registerHidden}}>No account yet? <a href="/register">Create an account</a></p>
+</form>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+</body>
+</html>

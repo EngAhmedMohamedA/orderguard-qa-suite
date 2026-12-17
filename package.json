@@ -1,0 +1,41 @@
+﻿{
+  "name": "amit-eshop-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OrderGuard QA suite for the AMIT demo e-shop: API, database and browser checks",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "config": {
+    "profile": "eshop"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "migrate": "node --env-file-if-exists=.env src/cli.js migrate",
+    "seed": "node --env-file-if-exists=.env src/cli.js seed",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:api": "playwright test tests/api",
+    "test:db": "playwright test tests/db",
+    "test:layered": "playwright test tests/layered",
+    "test:contract": "playwright test tests/api/orders-contract.spec.ts tests/api/contract-faults.spec.ts",
+    "test:integrity": "playwright test tests/db/integrity.spec.ts",
+    "test:proof": "playwright test tests/db/proof.spec.ts",
+    "test:list": "playwright test --list",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3"
+  }
+}

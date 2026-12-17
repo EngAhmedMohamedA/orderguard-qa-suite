@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<h1>Orders</h1>
+<form class="actions" id="filter-form" role="search">
+  <label for="filter-email">Customer email</label>
+  <input id="filter-email" name="email" type="search">
+  <button type="submit">Filter</button>
+</form>
+<div id="status" hidden></div>
+<table id="orders-table">
+  <thead><tr><th scope="col">Order</th><th scope="col">Customer email</th><th scope="col">Status</th><th scope="col" class="num">Total</th><th scope="col">Actions</th></tr></thead>
+  <tbody></tbody>
+</table>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/admin-orders.js"></script>
+</body>
+</html>

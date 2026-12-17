@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<h1>Checkout</h1>
+<div id="status" hidden></div>
+<p id="empty-cart" hidden>Your cart is empty. <a href="/products">Browse products</a></p>
+<form class="form" id="checkout-form" novalidate hidden>
+  <p id="checkout-summary"></p>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <button type="submit" id="place-order">Place order</button>
+</form>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/checkout.js"></script>
+</body>
+</html>

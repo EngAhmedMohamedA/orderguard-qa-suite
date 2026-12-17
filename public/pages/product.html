@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<div id="status" hidden></div>
+<p id="loading" role="status">Loading product…</p>
+<article class="product-detail" id="product" hidden>
+  <img id="product-image" src="" alt="" width="320" height="200">
+  <div>
+    <h1 id="product-name"></h1>
+    <p class="price" data-testid="product-price" id="product-price"></p>
+    <p data-testid="stock-status" id="stock-status"></p>
+    <p id="product-description"></p>
+    <button type="button" id="add-to-cart">Add to cart</button>
+  </div>
+</article>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/product.js"></script>
+</body>
+</html>

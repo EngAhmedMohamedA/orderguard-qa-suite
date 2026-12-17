@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<h1>Your cart</h1>
+<div id="status" hidden></div>
+<p id="loading" role="status">Loading your cart…</p>
+<p id="empty-cart" hidden>Your cart is empty. <a href="/products">Browse products</a></p>
+<table id="cart-table" hidden>
+  <thead><tr><th scope="col">Product</th><th scope="col" class="num">Price</th><th scope="col">Quantity</th><th scope="col" class="num">Line total</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+  <tbody id="cart-lines"></tbody>
+</table>
+<section class="summary" id="cart-summary" aria-labelledby="summary-heading" hidden>
+  <h2 id="summary-heading">Summary</h2>
+  <dl id="summary-rows"></dl>
+  <button type="button" id="checkout-button">Checkout</button>
+</section>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/cart.js"></script>
+</body>
+</html>

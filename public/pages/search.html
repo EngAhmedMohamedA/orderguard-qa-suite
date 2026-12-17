@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<h1>Search results</h1>
+<h2 id="results-heading" hidden></h2>
+<div id="status" hidden></div>
+<p id="loading" role="status" hidden>Searching…</p>
+<p id="no-results" hidden>No products found</p>
+<ul class="product-list" id="product-list" aria-labelledby="results-heading"></ul>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/search.js"></script>
+</body>
+</html>

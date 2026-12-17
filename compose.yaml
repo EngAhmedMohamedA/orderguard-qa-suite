@@ -1,0 +1,33 @@
+# AMIT e-shop starter pack. `docker compose up -d` starts the database and the shop.
+# Values come from your .env file (copy .env.example to .env first); the defaults below are used without one.
+# The database keeps its data in memory: `docker compose down` then `docker compose up -d` gives the original data again.
+services:
+  db:
+    image: postgres:16.6
+    container_name: amit-eshop-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-qa_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-qa_pass}
+      POSTGRES_DB: ${DB_NAME:-shop}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  shop:
+    build: .
+    container_name: amit-eshop
+    environment:
+      DATABASE_URL: postgres://${DB_USER:-qa_user}:${DB_PASSWORD:-qa_pass}@db:5432/${DB_NAME:-shop}
+    ports:
+      - "${SHOP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy

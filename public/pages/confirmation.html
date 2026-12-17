@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="stylesheet" href="/css/shop.css">
+{{config}}
+</head>
+<body>
+{{header}}
+<main id="main">
+<div id="status" hidden></div>
+<section id="confirmation" hidden>
+  <h1>Order confirmed</h1>
+  <p>Thank you. Your order number is <strong data-testid="order-number" id="order-number"></strong>.</p>
+  <p>Total: <strong data-testid="order-total" id="order-total"></strong> · Status: <span data-testid="order-status" id="order-status"></span></p>
+  <p>We sent the details to <span id="order-email"></span>.</p>
+  <p><a href="/products">Continue shopping</a></p>
+</section>
+</main>
+{{footer}}
+<script type="module" src="/js/common.js"></script>
+<script type="module" src="/js/confirmation.js"></script>
+</body>
+</html>
