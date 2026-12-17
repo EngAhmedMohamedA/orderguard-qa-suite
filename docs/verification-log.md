@@ -10,6 +10,7 @@ repository ships `.env.example` only.
 | `npx tsc --noEmit` | Exit 0, no diagnostics |
 | `npx playwright test --list` | 50 tests in 9 files |
 | `npm test -- --workers=4 --fully-parallel`, three consecutive runs | 43 passed and 7 failed each time; 4.5–6.0 s per run |
+| Fresh clone from GitHub: `npm ci`, `npx tsc --noEmit`, same test command | 89 packages installed; typecheck clean; 43 passed and 7 failed; counts unchanged |
 
 The seven failures are the intended detections of the seeded violations, one per rule tag:
 `BR1`, `BR2_NO_ITEMS`, `BR2_TOTAL`, `BR3`, `BR4_QUANTITY`, `BR5`, `BR6`.
